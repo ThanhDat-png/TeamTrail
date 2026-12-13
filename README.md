@@ -1,80 +1,70 @@
-# TeamTrail
+# TeamTrail — Đồng Hành
 
-TeamTrail là ứng dụng quản lý dự án dành cho các nhóm sinh viên.
+Ứng dụng web quản lý dự án dành cho nhóm sinh viên: phân công công việc, theo dõi hạn, tiến độ và trao đổi theo việc.
 
-## Mục tiêu dự án
+## Trạng thái
 
-Hỗ trợ các nhóm sinh viên quản lý dự án thông qua phân công công việc, theo dõi tiến độ, cộng tác và kiểm soát quyền truy cập theo vai trò. Mục tiêu này được kế thừa từ mô tả trong README ban đầu của repository.
+Đã viết nền tảng backend TypeScript + Express, kết nối PostgreSQL, migration schema ban đầu và kiểm thử HTTP cho health/readiness. Chưa có đăng nhập, API nghiệp vụ hay frontend. **Chưa thể sử dụng như ứng dụng quản lý dự án hoàn chỉnh.**
 
-Định hướng bổ sung từ `TeamTrail_Development.md` (28/11/2026, người dùng cung cấp ngoài repository): phát triển ứng dụng web cho nhóm sinh viên, đồng thời học quy trình Software Engineering. Phạm vi và tiêu chí nghiệm thu hiện là dự thảo, chưa được khảo sát xác nhận.
+M0 vẫn chưa hoàn thành: chưa có dữ liệu khảo sát thực tế. Việc bắt đầu code theo yêu cầu của người dùng không có nghĩa các giả thuyết MVP đã được xác nhận. Xem [quyết định triển khai tạm thời](docs/Implementation.md).
 
-## Trạng thái phát triển
+## Chạy backend
 
-Dự án đang ở bước khởi tạo cấu trúc repository và tài liệu. Chưa có mã nguồn ứng dụng, cấu hình cài đặt/chạy hoặc kiểm thử. Hiện chưa thể chạy ứng dụng.
+Yêu cầu Node.js >=22 và PostgreSQL >=16. Tạo database riêng cho dự án trước khi chạy migration. Có thể chạy health API khi database chưa sẵn sàng; readiness sẽ trả 503.
 
-Đã làm: cấu trúc thư mục ban đầu, bộ câu hỏi và mẫu ghi khảo sát, bản dự thảo phạm vi MVP. Còn dự kiến: khảo sát 3–5 sinh viên, xác nhận nhu cầu và phạm vi, thiết kế và triển khai ứng dụng. **M0 chưa hoàn thành vì chưa có khảo sát thực tế.**
-
-## Tài liệu M0
-
-- [Discovery — câu hỏi khảo sát và mẫu ghi nhận](docs/Discovery.md): kết quả để trống, chưa có người tham gia hay kết luận.
-- [MVP — phạm vi và tiêu chí nghiệm thu dự thảo](docs/MVP.md): luồng chính, chức năng đề xuất, ngoài phạm vi và quyết định còn mở.
-
-## Chức năng dự kiến
-
-Các chức năng dưới đây được nêu trong mô tả ban đầu và **chưa được triển khai**:
-
-- Phân công công việc.
-- Theo dõi tiến độ.
-- Cộng tác trong nhóm.
-- Kiểm soát quyền truy cập theo vai trò.
-
-Chức năng đã triển khai: **Chưa có**.
-
-Luồng sử dụng và phạm vi đề xuất được mô tả trong tài liệu MVP. Mức độ ưu tiên và nhu cầu thực tế: **Cần bổ sung sau khảo sát**.
-
-## Cấu trúc thư mục
-
-```text
-TeamTrail/
-├── README.md       # Tổng quan và trạng thái dự án
-├── src/            # Mã nguồn ứng dụng về sau
-│   └── .gitkeep
-├── docs/           # Tài liệu dự án
-│   ├── Discovery.md # Chuẩn bị khảo sát, mẫu ghi nhận trống
-│   ├── MVP.md       # Phạm vi MVP dự thảo
-│   └── .gitkeep
-└── tests/          # Kiểm thử về sau
-    └── .gitkeep
+```bash
+npm ci
+cp .env.example .env
 ```
 
-Các tệp `.gitkeep` giúp Git theo dõi những thư mục hiện chưa có nội dung.
+Chỉnh `DATABASE_URL` trong `.env` theo database của bạn; không đưa `.env` vào Git.
 
-## Công nghệ
+```bash
+npm run db:migrate
+npm run dev
+```
 
-Repository chưa có cấu hình xác nhận công nghệ ứng dụng.
+API mặc định tại `http://localhost:3000`:
 
-Tài liệu định hướng đề xuất TypeScript, Express và PostgreSQL; đây chưa phải quyết định công nghệ chính thức. Frontend chưa chốt.
-
-| Hạng mục | Trạng thái |
+| Endpoint | Ý nghĩa |
 | --- | --- |
-| Ngôn ngữ lập trình | Chưa chốt |
-| Framework và kiến trúc ứng dụng | Chưa chốt |
-| Cơ sở dữ liệu | Chưa chốt |
-| Công cụ quản lý dependency, build và chạy | Chưa chốt |
-| Công cụ kiểm thử | Chưa chốt |
-| Môi trường triển khai | Chưa chốt |
+| GET /api/health | Process đang hoạt động; không truy vấn database |
+| GET /api/ready | SELECT 1 thành công: 200; không kết nối được database: 503 |
 
-## Cài đặt và chạy
+Readiness hiện chỉ xác nhận kết nối database, chưa xác nhận schema đã được migrate.
 
-Dự án đang ở bước khởi tạo. Chưa có cấu hình thực tế hỗ trợ cài đặt hoặc chạy ứng dụng nên chưa có hướng dẫn hay lệnh chạy. Phần này sẽ được cập nhật khi công nghệ và cấu hình được xác nhận.
+```bash
+npm run typecheck
+npm test
+npm run build
+npm start
+```
 
-## Các bước phát triển tiếp theo
+`npm start` chạy bản trong `dist/` sau build. Test HTTP dùng database giả lập qua dependency injection. Test database tự bỏ qua nếu chưa đặt TEST_DATABASE_URL. Đã chạy cả 4 kiểm thử với PostgreSQL 16.16 và kiểm tra health/readiness trả 200.
 
-Dựa trên mô tả hiện có, các bước cần làm rõ trước khi triển khai gồm:
+Để chạy kiểm thử ràng buộc PostgreSQL, tạo database riêng `teamtrail_test`, chạy migration vào database đó, rồi chạy test (cú pháp Bash):
 
-1. Khảo sát 3–5 sinh viên theo `docs/Discovery.md`, ghi câu trả lời thực tế và tổng hợp bằng chứng.
-2. Cập nhật vấn đề, use case, ưu tiên, phạm vi và tiêu chí nghiệm thu trong `docs/MVP.md`; giải quyết các quyết định còn mở trước khi triển khai.
-3. Sau khi xác nhận M0, chuẩn bị M1: ERD, ma trận quyền, API contract và wireframe; xác nhận công nghệ dựa trên nhu cầu và môi trường.
-4. Sau khi chốt công nghệ, bổ sung mã nguồn trong `src/`, cấu hình cài đặt/chạy và kiểm thử trong `tests/`; cập nhật README theo cấu hình thực tế.
+```bash
+DATABASE_URL='postgresql://USER:PASSWORD@localhost:5432/teamtrail_test' npm run db:migrate
+TEST_DATABASE_URL='postgresql://USER:PASSWORD@localhost:5432/teamtrail_test' npm test
+```
 
-Kế hoạch thời gian và phân công thực hiện: **Cần bổ sung**.
+Thay USER/PASSWORD bằng thông tin local. Fixture test chạy trong transaction và được rollback; không dùng database có dữ liệu thật để kiểm thử.
+
+## Cấu trúc
+
+- `src/app.ts`: Express app, health/readiness và lỗi JSON.
+- `src/server.ts`: khởi động HTTP và đóng kết nối khi dừng.
+- `src/config/env.ts`: kiểm tra cấu hình môi trường.
+- `src/db/`: connection pool và migration runner.
+- `migrations/`: schema SQL có đánh số; migration đã chạy được ghi lại, chạy trong transaction.
+- `tests/`: kiểm thử HTTP.
+- `docs/`: yêu cầu dự thảo và quyết định triển khai.
+
+## Tài liệu và bước tiếp theo
+
+- [Discovery](docs/Discovery.md): câu hỏi và mẫu khảo sát chưa điền.
+- [MVP](docs/MVP.md): phạm vi và tiêu chí nghiệm thu dự thảo.
+- [Implementation](docs/Implementation.md): giả định, schema và giới hạn hiện tại.
+
+Mốc tiếp theo: đăng ký/đăng nhập/đăng xuất, tạo nhóm và thêm thành viên; kiểm thử quyền truy cập chéo nhóm trên PostgreSQL thật. Chưa có chat thời gian thực, tải tệp, email thật, thanh toán, AI hoặc ứng dụng mobile.
