@@ -1,0 +1,13 @@
+{
+  "name": "teamtrail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TeamTrail frontend prototype and backend workspace scaffold",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "backend": "node backend/src/server.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
