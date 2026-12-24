@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+test('backend foundation responds to health and rejects unimplemented routes',async()=>{const {handleRequest}=await import('../backend/src/app.mjs');for(const [url,expected] of [['/health',200],['/projects',404]]){let status,body;handleRequest({url,method:'GET'},{setHeader(){},writeHead(s){status=s},end(s){body=JSON.parse(s)}});assert.equal(status,expected);if(expected===200)assert.equal(body.stage,'scaffold');}});
